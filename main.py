@@ -10,7 +10,8 @@ exactly one line (115 characters) and nothing else:
 A deadpan one-star review from a cat about its human's WFH setup: the
 human stole the cat's warm laptop for meetings, then blamed the cat's
 paws for his typos — and the cat closes with the punchline that it lives
-here and the human just pays rent.
+here and the human just pays rent. The line is also validated to hold
+18–26 words, matching the brief's "roughly 20 words".
 """
 
 import os
@@ -28,6 +29,9 @@ def main():
         raise ValueError("line must be a single line")
     if not 1 <= len(line) <= 130:
         raise ValueError("line must be 1-130 characters, got %d" % len(line))
+    words = line.split()
+    if not 18 <= len(words) <= 26:
+        raise ValueError("line must be 18-26 words, got %d" % len(words))
 
     out_path = os.environ.get("CAT_REVIEW_OUTPUT", DEFAULT_OUTPUT)
     parent = os.path.dirname(out_path)
